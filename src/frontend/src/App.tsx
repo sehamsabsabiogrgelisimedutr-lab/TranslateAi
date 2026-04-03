@@ -6,11 +6,13 @@ import Navbar from "./components/Navbar";
 import ImageTranslation from "./pages/ImageTranslation";
 import LandingPage from "./pages/LandingPage";
 import PDFTranslation from "./pages/PDFTranslation";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
 import TextTranslation from "./pages/TextTranslation";
 import VoiceTranslation from "./pages/VoiceTranslation";
 
 type TabId = "text" | "pdf" | "image" | "voice";
-type AppView = "landing" | "app";
+type AppView = "landing" | "app" | "privacy" | "terms";
 
 const TABS: {
   id: TabId;
@@ -61,6 +63,51 @@ export default function App() {
   const handleLaunch = () => setView("app");
   const handleBackToLanding = () => setView("landing");
 
+  // Legal pages
+  if (view === "privacy") {
+    return <PrivacyPolicy onBack={() => setView("landing")} />;
+  }
+
+  if (view === "terms") {
+    return <TermsOfService onBack={() => setView("landing")} />;
+  }
+
+  // Footer links shared
+  const LegalFooter = () => (
+    <footer
+      className="hidden md:block w-full py-6 text-center"
+      style={{ color: "#334155" }}
+    >
+      <p className="text-xs">
+        © {new Date().getFullYear()} TranslateAI — Tüm hakları saklıdır.{" "}
+        <button
+          type="button"
+          onClick={() => setView("privacy")}
+          className="underline hover:text-slate-400 transition-colors"
+        >
+          Gizlilik Politikası
+        </button>
+        {" · "}
+        <button
+          type="button"
+          onClick={() => setView("terms")}
+          className="underline hover:text-slate-400 transition-colors"
+        >
+          Kullanım Şartları
+        </button>
+        {" · Built with "}
+        <a
+          href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:opacity-80 transition-opacity"
+        >
+          caffeine.ai
+        </a>
+      </p>
+    </footer>
+  );
+
   if (view === "landing") {
     return (
       <div className="hero-bg min-h-screen flex flex-col">
@@ -101,7 +148,11 @@ export default function App() {
           />
         </div>
 
-        <Navbar onLaunch={handleLaunch} />
+        <Navbar
+          onLaunch={handleLaunch}
+          onPrivacy={() => setView("privacy")}
+          onTerms={() => setView("terms")}
+        />
 
         <main>
           <AnimatePresence mode="wait">
@@ -116,6 +167,31 @@ export default function App() {
             </motion.div>
           </AnimatePresence>
         </main>
+
+        {/* Landing footer with legal links */}
+        <footer
+          className="w-full py-8 text-center"
+          style={{ color: "#334155" }}
+        >
+          <p className="text-xs">
+            © {new Date().getFullYear()} TranslateAI — Tüm hakları saklıdır.{" "}
+            <button
+              type="button"
+              onClick={() => setView("privacy")}
+              className="underline hover:text-slate-400 transition-colors"
+            >
+              Gizlilik Politikası
+            </button>
+            {" · "}
+            <button
+              type="button"
+              onClick={() => setView("terms")}
+              className="underline hover:text-slate-400 transition-colors"
+            >
+              Kullanım Şartları
+            </button>
+          </p>
+        </footer>
 
         <Toaster
           theme="dark"
@@ -356,22 +432,7 @@ export default function App() {
       </nav>
 
       {/* Footer */}
-      <footer
-        className="hidden md:block w-full py-4 text-center"
-        style={{ color: "#334155" }}
-      >
-        <p className="text-xs">
-          © {new Date().getFullYear()} TranslateAI — Built with ❤️ using{" "}
-          <a
-            href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:opacity-80 transition-opacity"
-          >
-            caffeine.ai
-          </a>
-        </p>
-      </footer>
+      <LegalFooter />
 
       <Toaster
         theme="dark"

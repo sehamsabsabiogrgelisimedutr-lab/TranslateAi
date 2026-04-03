@@ -3,11 +3,15 @@ import { motion } from "motion/react";
 
 interface NavbarProps {
   onLaunch: () => void;
+  onPrivacy?: () => void;
+  onTerms?: () => void;
   showLaunchButton?: boolean;
 }
 
 export default function Navbar({
   onLaunch,
+  onPrivacy,
+  onTerms,
   showLaunchButton = true,
 }: NavbarProps) {
   return (
@@ -39,16 +43,26 @@ export default function Navbar({
 
         {/* Center nav links (desktop) */}
         <nav className="hidden md:flex items-center gap-6">
-          {["Features", "Languages", "How it works"].map((item) => (
+          {onPrivacy && (
             <button
-              key={item}
               type="button"
+              onClick={onPrivacy}
               className="text-sm font-medium transition-colors hover:text-cyan-400"
               style={{ color: "#64748B" }}
             >
-              {item}
+              Gizlilik
             </button>
-          ))}
+          )}
+          {onTerms && (
+            <button
+              type="button"
+              onClick={onTerms}
+              className="text-sm font-medium transition-colors hover:text-cyan-400"
+              style={{ color: "#64748B" }}
+            >
+              Kullanım Şartları
+            </button>
+          )}
         </nav>
 
         {/* Right CTA */}
@@ -58,13 +72,6 @@ export default function Navbar({
           transition={{ duration: 0.4 }}
           className="flex items-center gap-3"
         >
-          <button
-            type="button"
-            className="hidden sm:block text-sm font-medium transition-colors hover:text-cyan-400"
-            style={{ color: "#64748B" }}
-          >
-            Sign In
-          </button>
           {showLaunchButton && (
             <button
               type="button"
